@@ -11,7 +11,7 @@ export function PageLoad(){
   const size=useWindowSize();  // custom hook to get the window size.
 
   const initialData=useInitialAPICall({url:"https://fakestoreapi.com/users"}); // custom hook to get the initial data from the API.
-
+/*
    useEffect(()=>{
     console.log("Writing Callback function inside useEffect");
 
@@ -19,7 +19,7 @@ export function PageLoad(){
         if(refDOM.current ==null || refDOM.current ){
         axios.get("https://fakestoreapi.com/users").then(x=>{
             if(x.status===200){
-                alert("Data Fetched Successfully")
+                alert("Data Fetched Successfully");
                 console.log("Users Data",x.data)
                 setData(x.data)
                 refDOM.current=true;
@@ -30,6 +30,25 @@ export function PageLoad(){
      }
      fetchData();
    },[searchItem],initialData); // dependency array is empty so it will run only once when the component is mounted
+*/
+useEffect(()=>{
+  console.log("Writing callback function inside effect");
+    const fetchData=()=>{
+       if(refDOM.current == null || !refDOM.current){
+         axios.get("https://fakestoreapi.com/users")
+         .then(x=>{
+            if(x.status===200){
+                alert("Fetched data successfully");
+                console.log("users data",x.data);
+                setData(x.data);
+                refDOM.current=true;
+            }
+         })
+       }
+    }
+
+fetchData();
+},[searchItem,initialData]);
 
    const filterData= useMemo(()=>{
     

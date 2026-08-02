@@ -1,16 +1,19 @@
 
 
-export const Condition =()=> {
+export const Condition = () => {
+  const isLogin = false;
 
-    const isLogin=false;
-
- return(
-    <>
-    {
-       isLogin ?
-       <h1>Welcome to app</h1>:
-       <h1>Pls Login </h1>
-    }
-    </>
- )
-}
+  return (
+    
+   <>
+      {
+         isLogin? 
+         (
+            <h1>Welcome to my app</h1>
+         ):(
+            <h1>Please Login</h1>
+         )
+      }
+   </>
+  );
+};

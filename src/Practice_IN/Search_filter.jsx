@@ -9,9 +9,7 @@ export function Search_filter(){
     const results=users.filter(item=>item.toLowerCase().includes(search.toLowerCase()));
 
 
-    //const results2=users.filter(item=>item.toUppercase().includes(search.toUpperCase()));
-
-
+   // const result2= users.filter(item=>item.toLowerCase().includes(search.toLowerCase()));
     return (
 
 
@@ -20,9 +18,10 @@ export function Search_filter(){
        
         {
             
+    
                results.map(
                 item=>
-               <p key={item}>{item}</p>
+                <p key={item}>{item}</p>
                )
             
          

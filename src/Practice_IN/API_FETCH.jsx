@@ -1,13 +1,14 @@
 
 import { useState, useEffect } from "react";
 import axios from "axios";
-
+/*
 export function API_FETCH() {
-    const [users, setusers] = useState([]);
+
+    const[users,setUsers]=useState([]);
 
     useEffect(() => {
         axios.get("https://jsonplaceholder.typicode.com/users")
-            .then(res => setusers(res.data))
+            .then(res => setUsers(res.data))
             .catch(err => console.error(err));
     }, []);
 
@@ -19,4 +20,28 @@ export function API_FETCH() {
             ))}
         </div>
     );
-}
+} */
+
+    export function API_FETCH() {
+
+        const[users,setUsers]=useState([]);
+
+        useEffect( ()=>{
+
+            axios.get("https://jsonplaceholder.typicode.com/users")
+            .then(res => setUsers(res.data))
+            .then(err=>console.error(err))
+        },[])
+
+        return(
+            <>
+            <h1>API FETCH</h1>
+            {
+                users.map(user=>{
+                    <p key={user.id}>{user.name}</p>
+                })
+            }
+
+            </>
+        )
+    }

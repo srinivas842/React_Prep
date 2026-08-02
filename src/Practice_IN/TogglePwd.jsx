@@ -4,10 +4,15 @@ export function TogglePwd() {
 
     const[show,setShow]=useState(false);
     const[open,setOpen]=useState(false);
+
+    const[close,setClose]=useState(false);
         
     return(
 
         <div>
+
+        <input type={close?"text":"password"} placeholder='Enter your name'/>
+        <button onClick={()=>setClose(!show)} placeholder='Enter your keyword'/>
 
         <input type={show?"text":"password"} placeholder="Enter your password"/>
 

@@ -2,15 +2,7 @@ import { useState } from "react";
 
 export function Delete_List() {
 
-    const [users, setUsers] = useState([
-
-        "A",
-
-        "B",
-
-        "C"
-
-    ]);
+    const [users, setUsers] = useState(["A", "B", "C"]);
 
     const remove = (name) => {
 
